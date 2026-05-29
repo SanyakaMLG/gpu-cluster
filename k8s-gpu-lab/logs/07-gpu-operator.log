@@ -1,0 +1,73 @@
+===== create gpu-operator namespace + privileged PSA =====
+namespace/gpu-operator created
+namespace/gpu-operator labeled
+===== apply device-plugin sharing ConfigMap =====
+configmap/device-plugin-config created
+--- configmap keys ---
+[
+  "default",
+  "t4-mps-4",
+  "t4-timeslicing-4",
+  "time-slicing-4"
+]
+===== add nvidia helm repo =====
+"nvidia" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "nvidia" chart repository
+Update Complete. ⎈Happy Helming!⎈
+===== helm install gpu-operator v25.10.1 =====
+NAME: gpu-operator
+LAST DEPLOYED: Fri May 29 06:48:58 2026
+NAMESPACE: gpu-operator
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+===== initial pods =====
+NAME                                                          READY   STATUS              RESTARTS   AGE
+gpu-operator-7569f8b499-vmvsg                                 0/1     ContainerCreating   0          1s
+gpu-operator-node-feature-discovery-gc-55ffc49ccc-jvsn4       0/1     ContainerCreating   0          1s
+gpu-operator-node-feature-discovery-master-6b5787f695-2qp47   0/1     ContainerCreating   0          1s
+gpu-operator-node-feature-discovery-worker-tnpsv              0/1     ContainerCreating   0          1s
+===== GPU resource capacity (expect nvidia.com/gpu: 1) =====
+Capacity:
+  cpu:                8
+  ephemeral-storage:  100941264Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             32861532Ki
+  nvidia.com/gpu:     1
+  pods:               110
+Allocatable:
+===== nvidia-smi from driver daemonset =====
+Fri May 29 06:54:30 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       On  |   00000000:8B:00.0 Off |                    0 |
+| N/A   36C    P8             14W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+===== driver / CUDA version labels =====
+{
+  "driver": "580.105.08",
+  "cuda_runtime": "13.0",
+  "product": "Tesla-T4",
+  "memory_mib": "15360",
+  "compute": "7.5",
+  "count": "1",
+  "sharing": "none"
+}
+===== cuda-validator log (CUDA workload success) =====
+cuda workload validation is successful

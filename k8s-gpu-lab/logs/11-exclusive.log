@@ -1,0 +1,70 @@
+===== ensure default (exclusive) device-plugin mode =====
+label "nvidia.com/device-plugin.config" not found.
+node/epd7knd5943oeke7n9i9 not labeled
+daemonset.apps/nvidia-device-plugin-daemonset restarted
+Waiting for daemon set "nvidia-device-plugin-daemonset" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvidia-device-plugin-daemonset" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvidia-device-plugin-daemonset" successfully rolled out
+===== verify resource (expect nvidia.com/gpu: 1, no .shared) =====
+Capacity:
+  cpu:                8
+  ephemeral-storage:  100941264Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             32861532Ki
+  nvidia.com/gpu:     1
+  pods:               110
+Allocatable:
+===== launch exclusive benchmark =====
+job.batch/torch-benchmark created
+NAME                    READY   STATUS              RESTARTS   AGE
+torch-benchmark-gqt4h   0/1     ContainerCreating   0          0s
+===== exclusive benchmark logs =====
+============================================================
+PyTorch GPU benchmark (matmul)
+============================================================
+torch_version  : 2.5.1+cu124
+cuda_available : True
+gpu_name       : Tesla T4
+gpu_memory_gb  : 14.56
+cuda_runtime   : 12.4
+matrix_size    : 8192x8192
+steps          : 200 (warmup 10)
+------------------------------------------------------------
+------------------------------------------------------------
+avg_step_sec    : 0.261517
+min_step_sec    : 0.254462
+max_step_sec    : 0.266537
+total_sec       : 52.304
+throughput_tflops: 4.20
+peak_cuda_mem_gb : 1.008
+============================================================
+RESULT_JSON {'mode': 'exclusive', 'gpu_name': 'Tesla T4', 'gpu_memory_gb': 14.56, 'matrix_size': 8192, 'steps': 200, 'avg_step_sec': 0.261517, 'min_step_sec': 0.254462, 'max_step_sec': 0.266537, 'peak_cuda_mem_gb': 1.008, 'throughput_tflops': 4.2}
+
+===== job status =====
+{
+  "completionTime": "2026-05-29T07:04:46Z",
+  "conditions": [
+    {
+      "lastProbeTime": "2026-05-29T07:04:46Z",
+      "lastTransitionTime": "2026-05-29T07:04:46Z",
+      "message": "Reached expected number of succeeded pods",
+      "reason": "CompletionsReached",
+      "status": "True",
+      "type": "SuccessCriteriaMet"
+    },
+    {
+      "lastProbeTime": "2026-05-29T07:04:46Z",
+      "lastTransitionTime": "2026-05-29T07:04:46Z",
+      "message": "Reached expected number of succeeded pods",
+      "reason": "CompletionsReached",
+      "status": "True",
+      "type": "Complete"
+    }
+  ],
+  "ready": 0,
+  "startTime": "2026-05-29T07:03:46Z",
+  "succeeded": 1,
+  "terminating": 0,
+  "uncountedTerminatedPods": {}
+}

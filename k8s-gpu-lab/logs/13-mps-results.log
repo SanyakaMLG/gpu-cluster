@@ -1,0 +1,40 @@
+----- torch-benchmark-mps-1 -----
+torch_version  : 2.5.1+cu124
+cuda_runtime   : 12.4
+avg_step_sec    : 1.742048
+min_step_sec    : 1.582690
+max_step_sec    : 1.866453
+total_sec       : 348.410
+throughput_tflops: 0.63
+peak_cuda_mem_gb : 1.008
+RESULT_JSON {'mode': 'shared', 'pod': 'torch-benchmark-mps-1-v6wzg', 'gpu_name': 'Tesla T4', 'gpu_memory_gb': 14.56, 'matrix_size': 8192, 'steps': 200, 'avg_step_sec': 1.742048, 'min_step_sec': 1.58269, 'max_step_sec': 1.866453, 'peak_cuda_mem_gb': 1.008, 'throughput_tflops': 0.63}
+----- torch-benchmark-mps-2 -----
+torch_version  : 2.5.1+cu124
+cuda_runtime   : 12.4
+avg_step_sec    : 1.742047
+min_step_sec    : 1.582517
+max_step_sec    : 1.866293
+total_sec       : 348.410
+throughput_tflops: 0.63
+peak_cuda_mem_gb : 1.008
+RESULT_JSON {'mode': 'shared', 'pod': 'torch-benchmark-mps-2-rw4rw', 'gpu_name': 'Tesla T4', 'gpu_memory_gb': 14.56, 'matrix_size': 8192, 'steps': 200, 'avg_step_sec': 1.742047, 'min_step_sec': 1.582517, 'max_step_sec': 1.866293, 'peak_cuda_mem_gb': 1.008, 'throughput_tflops': 0.63}
+----- torch-benchmark-mps-3 -----
+torch_version  : 2.5.1+cu124
+cuda_runtime   : 12.4
+avg_step_sec    : 1.742199
+min_step_sec    : 1.583956
+max_step_sec    : 1.866209
+total_sec       : 348.440
+throughput_tflops: 0.63
+peak_cuda_mem_gb : 1.008
+RESULT_JSON {'mode': 'shared', 'pod': 'torch-benchmark-mps-3-jt5dp', 'gpu_name': 'Tesla T4', 'gpu_memory_gb': 14.56, 'matrix_size': 8192, 'steps': 200, 'avg_step_sec': 1.742199, 'min_step_sec': 1.583956, 'max_step_sec': 1.866209, 'peak_cuda_mem_gb': 1.008, 'throughput_tflops': 0.63}
+----- torch-benchmark-mps-4 -----
+torch_version  : 2.5.1+cu124
+cuda_runtime   : 12.4
+avg_step_sec    : 1.742080
+min_step_sec    : 1.584591
+max_step_sec    : 1.864136
+total_sec       : 348.417
+throughput_tflops: 0.63
+peak_cuda_mem_gb : 1.008
+RESULT_JSON {'mode': 'shared', 'pod': 'torch-benchmark-mps-4-9qdn7', 'gpu_name': 'Tesla T4', 'gpu_memory_gb': 14.56, 'matrix_size': 8192, 'steps': 200, 'avg_step_sec': 1.74208, 'min_step_sec': 1.584591, 'max_step_sec': 1.864136, 'peak_cuda_mem_gb': 1.008, 'throughput_tflops': 0.63}

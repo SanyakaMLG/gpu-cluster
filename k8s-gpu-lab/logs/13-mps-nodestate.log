@@ -1,0 +1,6 @@
+=== node in MPS mode ===
+sharing-strategy: mps
+mps.capable: true
+capacity:    gpu=0  shared=4
+allocatable: gpu=0  shared=4
+mps-control-daemon DS: DESIRED=1 READY=1

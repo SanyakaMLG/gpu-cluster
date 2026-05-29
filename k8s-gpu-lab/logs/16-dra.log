@@ -1,0 +1,146 @@
+===== helm release DRA-драйвера =====
+NAME                 	NAMESPACE            	REVISION	UPDATED                                	STATUS  	CHART                        	APP VERSION
+nvidia-dra-driver-gpu	nvidia-dra-driver-gpu	1       	2026-05-29 09:08:23.445280725 +0000 UTC	deployed	nvidia-dra-driver-gpu-25.12.0	25.12.0    
+
+===== Поды DRA-драйвера (controller + kubelet-plugin) =====
+NAME                                                READY   STATUS    RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+nvidia-dra-driver-gpu-controller-6b76d69d74-tjsd6   1/1     Running   0          3m27s   10.244.0.62   epd7knd5943oeke7n9i9   <none>           <none>
+nvidia-dra-driver-gpu-kubelet-plugin-ln774          2/2     Running   0          3m27s   10.244.0.61   epd7knd5943oeke7n9i9   <none>           <none>
+
+===== DeviceClasses (создаются чартом автоматически) =====
+NAME                                        AGE
+compute-domain-daemon.nvidia.com            3m27s
+compute-domain-default-channel.nvidia.com   3m27s
+gpu.nvidia.com                              3m27s
+mig.nvidia.com                              3m27s
+vfio.gpu.nvidia.com                         3m27s
+
+===== ResourceSlices (публикует kubelet-plugin) =====
+NAME                                                   NODE                   DRIVER                      POOL                   AGE
+epd7knd5943oeke7n9i9-compute-domain.nvidia.com-j2jzr   epd7knd5943oeke7n9i9   compute-domain.nvidia.com   epd7knd5943oeke7n9i9   3m10s
+epd7knd5943oeke7n9i9-gpu.nvidia.com-6k6l2              epd7knd5943oeke7n9i9   gpu.nvidia.com              epd7knd5943oeke7n9i9   3m10s
+
+----- срез gpu.nvidia.com -----
+device: gpu-0
+    productName = Tesla T4
+    architecture = Turing
+    cudaComputeCapability = 7.5.0
+    driverVersion = 580.105.8
+    cudaDriverVersion = 13.0.0
+    memory = 15Gi
+
+===== Демо: Pod запрашивает GPU через DRA (ResourceClaimTemplate + Pod) =====
+--- манифест ---
+---
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: single-gpu
+  namespace: gpu-lab
+spec:
+  spec:
+    devices:
+      requests:
+        - name: gpu
+          exactly:
+            deviceClassName: gpu.nvidia.com
+            allocationMode: ExactCount
+            count: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dra-gpu-demo
+  namespace: gpu-lab
+  labels:
+    app: dra-gpu-demo
+spec:
+  restartPolicy: Never
+  resourceClaims:
+    - name: gpu
+      resourceClaimTemplateName: single-gpu
+  containers:
+    - name: smi
+      image: nvcr.io/nvidia/cuda:12.4.1-base-ubuntu22.04
+      imagePullPolicy: IfNotPresent
+      command:
+        - bash
+        - -c
+        - |
+          echo "=== DRA: GPU выделен через resource.k8s.io ==="
+          echo "CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES"
+          echo "NVIDIA_VISIBLE_DEVICES=$NVIDIA_VISIBLE_DEVICES"
+          echo "---"
+          nvidia-smi
+          echo "---"
+          echo "Список устройств /dev/nvidia*:"
+          ls -l /dev/nvidia* 2>/dev/null || true
+      resources:
+        claims:
+          - name: gpu
+
+--- логи пода dra-gpu-demo: nvidia-smi видит Tesla T4, /dev/nvidia* проброшены через CDI ---
+=== DRA: GPU выделен через resource.k8s.io ===
+CUDA_VISIBLE_DEVICES=
+NVIDIA_VISIBLE_DEVICES=void
+---
+Fri May 29 09:11:26 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       On  |   00000000:8B:00.0 Off |                    0 |
+| N/A   29C    P8             13W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+---
+Список устройств /dev/nvidia*:
+crw-rw-rw- 1 root root 195, 254 May 29 09:11 /dev/nvidia-modeset
+crw-rw-rw- 1 root root 236,   0 May 29 09:11 /dev/nvidia-uvm
+crw-rw-rw- 1 root root 236,   1 May 29 09:11 /dev/nvidia-uvm-tools
+crw-rw-rw- 1 root root 195,   0 May 29 09:11 /dev/nvidia0
+crw-rw-rw- 1 root root 195, 255 May 29 09:11 /dev/nvidiactl
+
+/dev/nvidia-caps:
+total 0
+cr-------- 1 root root 239, 1 May 29 09:11 nvidia-cap1
+cr--r--r-- 1 root root 239, 2 May 29 09:11 nvidia-cap2
+
+===== Демо: долгоживущий Pod — ResourceClaim в состоянии allocated,reserved =====
+(снято, пока под dra-gpu-hold был Running)
+NAME                     STATE                AGE
+dra-gpu-hold-gpu-cd84f   allocated,reserved   6s
+
+--- allocation detail ---
+claim: dra-gpu-hold-gpu-cd84f
+  state allocated: True
+  device: gpu-0  driver: gpu.nvidia.com  pool: epd7knd5943oeke7n9i9
+  reservedFor: [(pods, dra-gpu-hold)]
+
+--- nvidia-smi -L из пода dra-gpu-hold ---
+GPU 0: Tesla T4 (UUID: GPU-835f891a-b6e7-9755-306a-bb7d547d90df)
+
+===== kubelet-plugin: фрагмент лога (обнаружение T4, анонс gpu-0, Prepare) =====
+kubelet-plugin pod: nvidia-dra-driver-gpu-kubelet-plugin-ln774
+I0529 09:08:39.121242       1 nvlib.go:281] Adding device gpu-0 to allocatable devices
+I0529 09:08:39.134270       1 device_state.go:119] Warming up CDI device spec cache for GPUs [GPU-835f891a-b6e7-9755-306a-bb7d547d90df]
+I0529 09:08:39.167982       1 cdi.go:174] GetDeviceSpecsByID() called for GPU-835f891a-b6e7-9755-306a-bb7d547d90df, t_cdi_get_device_specs_by_id 0.034 s
+I0529 09:08:39.173319       1 driver.go:423] About to announce device gpu-0
+I0529 09:08:40.173929       1 resourceslicecontroller.go:543] "ResourceSlice informer has synced" logger="ResourceSlice controller"
+I0529 09:09:33.401732       1 driver.go:370] Returning newly prepared devices for claim 'gpu-lab/dra-gpu-demo-gpu-648rq:63ffe2d6-a3f2-4a96-9e92-417d84d17fd6': [{[gpu] epd7knd5943oeke7n9i9 gpu-0 [k8s.gpu.nvidia.com/claim=63ffe2d6-a3f2-4a96-9e92-417d84d17fd6-gpu-0]}]
+I0529 09:09:35.236676       1 device_state.go:809] Unprepare: regular GPU: noop (GPU gpu-0-GPU-835f891a-b6e7-9755-306a-bb7d547d90df)
+I0529 09:10:06.251441       1 driver.go:370] Returning newly prepared devices for claim 'gpu-lab/dra-gpu-hold-gpu-cd84f:de4afea3-0ec7-4bc4-8355-84e49364db1f': [{[gpu] epd7knd5943oeke7n9i9 gpu-0 [k8s.gpu.nvidia.com/claim=de4afea3-0ec7-4bc4-8355-84e49364db1f-gpu-0]}]
+I0529 09:11:22.954741       1 device_state.go:809] Unprepare: regular GPU: noop (GPU gpu-0-GPU-835f891a-b6e7-9755-306a-bb7d547d90df)
+I0529 09:11:25.981002       1 driver.go:370] Returning newly prepared devices for claim 'gpu-lab/dra-gpu-demo-gpu-nqw2t:1393a6d2-b147-42ea-9e35-4364c6346e7b': [{[gpu] epd7knd5943oeke7n9i9 gpu-0 [k8s.gpu.nvidia.com/claim=1393a6d2-b147-42ea-9e35-4364c6346e7b-gpu-0]}]
+I0529 09:11:28.578579       1 device_state.go:809] Unprepare: regular GPU: noop (GPU gpu-0-GPU-835f891a-b6e7-9755-306a-bb7d547d90df)

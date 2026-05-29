@@ -1,0 +1,75 @@
+t+0s util=100% pow=70.393W fb=4422MiB temp=33C memcpy=82% torch_running=4 torch_done=0
+t+5s util=100% pow=70.393W fb=4422MiB temp=33C memcpy=82% torch_running=4 torch_done=0
+t+11s util=100% pow=69.833W fb=4422MiB temp=45C memcpy=46% torch_running=4 torch_done=0
+t+16s util=100% pow=69.833W fb=4422MiB temp=45C memcpy=46% torch_running=4 torch_done=0
+t+21s util=100% pow=69.833W fb=4422MiB temp=45C memcpy=46% torch_running=4 torch_done=0
+t+26s util=100% pow=69.833W fb=4422MiB temp=45C memcpy=46% torch_running=4 torch_done=0
+t+31s util=100% pow=69.833W fb=4422MiB temp=45C memcpy=46% torch_running=4 torch_done=0
+t+36s util=100% pow=69.553W fb=4422MiB temp=52C memcpy=53% torch_running=4 torch_done=0
+t+42s util=100% pow=69.553W fb=4422MiB temp=52C memcpy=53% torch_running=4 torch_done=0
+t+47s util=100% pow=69.553W fb=4422MiB temp=52C memcpy=53% torch_running=4 torch_done=0
+t+52s util=100% pow=69.553W fb=4422MiB temp=52C memcpy=53% torch_running=4 torch_done=0
+t+57s util=100% pow=69.553W fb=4422MiB temp=52C memcpy=53% torch_running=4 torch_done=0
+t+62s util=100% pow=69.553W fb=4422MiB temp=52C memcpy=53% torch_running=4 torch_done=0
+t+67s util=100% pow=69.18W fb=4422MiB temp=56C memcpy=46% torch_running=4 torch_done=0
+t+73s util=100% pow=69.18W fb=4422MiB temp=56C memcpy=46% torch_running=4 torch_done=0
+t+78s util=100% pow=69.18W fb=4422MiB temp=56C memcpy=46% torch_running=4 torch_done=0
+t+83s util=100% pow=69.18W fb=4422MiB temp=56C memcpy=46% torch_running=4 torch_done=0
+t+88s util=100% pow=69.18W fb=4422MiB temp=56C memcpy=46% torch_running=4 torch_done=0
+t+93s util=100% pow=69.18W fb=4422MiB temp=56C memcpy=46% torch_running=4 torch_done=0
+t+98s util=100% pow=69.18W fb=4422MiB temp=59C memcpy=44% torch_running=4 torch_done=0
+t+104s util=100% pow=69.18W fb=4422MiB temp=59C memcpy=44% torch_running=4 torch_done=0
+t+109s util=100% pow=69.18W fb=4422MiB temp=59C memcpy=44% torch_running=4 torch_done=0
+t+114s util=100% pow=69.18W fb=4422MiB temp=59C memcpy=44% torch_running=4 torch_done=0
+t+119s util=100% pow=69.18W fb=4422MiB temp=59C memcpy=44% torch_running=4 torch_done=0
+t+124s util=100% pow=69.18W fb=4422MiB temp=59C memcpy=44% torch_running=4 torch_done=0
+t+130s util=100% pow=68.901W fb=4422MiB temp=62C memcpy=45% torch_running=4 torch_done=0
+t+135s util=100% pow=68.901W fb=4422MiB temp=62C memcpy=45% torch_running=4 torch_done=0
+t+140s util=100% pow=68.901W fb=4422MiB temp=62C memcpy=45% torch_running=4 torch_done=0
+t+145s util=100% pow=68.901W fb=4422MiB temp=62C memcpy=45% torch_running=4 torch_done=0
+t+150s util=100% pow=68.901W fb=4422MiB temp=62C memcpy=45% torch_running=4 torch_done=0
+t+155s util=100% pow=68.901W fb=4422MiB temp=62C memcpy=45% torch_running=4 torch_done=0
+t+161s util=100% pow=68.807W fb=4422MiB temp=63C memcpy=42% torch_running=4 torch_done=0
+t+166s util=100% pow=68.807W fb=4422MiB temp=63C memcpy=42% torch_running=4 torch_done=0
+t+171s util=100% pow=68.807W fb=4422MiB temp=63C memcpy=42% torch_running=4 torch_done=0
+t+176s util=100% pow=68.807W fb=4422MiB temp=63C memcpy=42% torch_running=4 torch_done=0
+t+181s util=100% pow=68.807W fb=4422MiB temp=63C memcpy=42% torch_running=4 torch_done=0
+t+186s util=100% pow=69.042W fb=4422MiB temp=65C memcpy=47% torch_running=4 torch_done=0
+t+192s util=100% pow=69.042W fb=4422MiB temp=65C memcpy=47% torch_running=4 torch_done=0
+t+197s util=100% pow=69.042W fb=4422MiB temp=65C memcpy=47% torch_running=4 torch_done=0
+t+202s util=100% pow=69.042W fb=4422MiB temp=65C memcpy=47% torch_running=4 torch_done=0
+t+207s util=100% pow=69.042W fb=4422MiB temp=65C memcpy=47% torch_running=4 torch_done=0
+t+212s util=100% pow=69.042W fb=4422MiB temp=65C memcpy=47% torch_running=4 torch_done=0
+t+217s util=100% pow=68.67W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+223s util=100% pow=68.67W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+228s util=100% pow=68.67W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+233s util=100% pow=68.67W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+238s util=100% pow=68.67W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+243s util=100% pow=68.67W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+248s util=100% pow=68.155W fb=4422MiB temp=67C memcpy=42% torch_running=4 torch_done=0
+t+254s util=100% pow=68.155W fb=4422MiB temp=67C memcpy=42% torch_running=4 torch_done=0
+t+259s util=100% pow=68.155W fb=4422MiB temp=67C memcpy=42% torch_running=4 torch_done=0
+t+264s util=100% pow=68.155W fb=4422MiB temp=67C memcpy=42% torch_running=4 torch_done=0
+t+269s util=100% pow=68.155W fb=4422MiB temp=67C memcpy=42% torch_running=4 torch_done=0
+t+274s util=100% pow=68.155W fb=4422MiB temp=67C memcpy=42% torch_running=4 torch_done=0
+t+279s util=100% pow=68.763W fb=4422MiB temp=66C memcpy=42% torch_running=4 torch_done=0
+t+285s util=100% pow=68.763W fb=4422MiB temp=66C memcpy=42% torch_running=4 torch_done=0
+t+290s util=100% pow=68.763W fb=4422MiB temp=66C memcpy=42% torch_running=4 torch_done=0
+t+295s util=100% pow=68.763W fb=4422MiB temp=66C memcpy=42% torch_running=4 torch_done=0
+t+300s util=100% pow=68.763W fb=4422MiB temp=66C memcpy=42% torch_running=4 torch_done=0
+t+305s util=100% pow=68.763W fb=4422MiB temp=66C memcpy=42% torch_running=4 torch_done=0
+t+310s util=100% pow=68.714W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+316s util=100% pow=68.714W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+321s util=100% pow=68.714W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+326s util=100% pow=68.714W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+331s util=100% pow=68.714W fb=4422MiB temp=66C memcpy=41% torch_running=4 torch_done=0
+t+336s util=100% pow=68.763W fb=4422MiB temp=66C memcpy=45% torch_running=4 torch_done=0
+t+341s util=100% pow=68.763W fb=4422MiB temp=66C memcpy=45% torch_running=0 torch_done=4
+no torch pods running, stopping sampler
+=== run window 342s ===
+=== ACTIVE-WINDOW aggregates (~346s of load) ===
+  GPU_UTIL %     peak=   100.00  avg=   100.00
+  FB_USED MiB    peak=  4422.00  avg=  4422.00
+  POWER W        peak=    70.39  avg=    69.02
+  GPU_TEMP C     peak=    67.00  avg=    60.00
+  MEM_COPY %     peak=    82.00  avg=    45.54

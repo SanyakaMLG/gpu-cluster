@@ -1,0 +1,140 @@
+===== Версии =====
+slurm : slurm-wlm 21.08.5
+munge : munge-0.5.14 (2020-01-14)
+
+===== Конфиг: /etc/slurm/slurm.conf =====
+ClusterName=gpu-lab-slurm
+SlurmctldHost=epd7knd5943oeke7n9i9
+
+# auth
+AuthType=auth/munge
+CryptoType=crypto/munge
+
+# scheduling: cons_tres -> позволяет считать GPU как потребляемый ресурс (GRES)
+SelectType=select/cons_tres
+SelectTypeParameters=CR_Core
+SchedulerType=sched/backfill
+
+# GRES
+GresTypes=gpu
+
+# процессы/таймеры
+ProctrackType=proctrack/linuxproc
+TaskPlugin=task/none
+SlurmdSpoolDir=/var/spool/slurmd
+StateSaveLocation=/var/spool/slurmctld
+SlurmctldPidFile=/run/slurmctld.pid
+SlurmdPidFile=/run/slurmd.pid
+SlurmUser=slurm
+SlurmdUser=root
+ReturnToService=1
+
+# порты
+SlurmctldPort=6817
+SlurmdPort=6818
+
+# логи
+SlurmctldLogFile=/var/log/slurm/slurmctld.log
+SlurmdLogFile=/var/log/slurm/slurmd.log
+
+NodeName=epd7knd5943oeke7n9i9 CPUs=8 Boards=1 SocketsPerBoard=1 CoresPerSocket=4 ThreadsPerCore=2 RealMemory=30000 Gres=gpu:1 State=UNKNOWN
+PartitionName=gpu Nodes=ALL Default=YES MaxTime=INFINITE State=UP
+
+===== Конфиг: /etc/slurm/gres.conf (GPU = /dev/nvidia0) =====
+Name=gpu File=/dev/nvidia0
+
+===== Демоны активны =====
+slurmctld: active
+slurmd   : active
+munge    : active
+
+===== sinfo: нода в партиции gpu =====
+PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+gpu*         up   infinite      1   idle epd7knd5943oeke7n9i9
+
+===== scontrol show node: GRES gpu:1 распознан =====
+NodeName=epd7knd5943oeke7n9i9 Arch=x86_64 CoresPerSocket=4 
+   CPUAlloc=0 CPUTot=8 CPULoad=0.15
+   Gres=gpu:1
+   RealMemory=30000 AllocMem=0 FreeMem=5820 Sockets=1 Boards=1
+   State=IDLE ThreadsPerCore=2 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   CfgTRES=cpu=8,mem=30000M,billing=8
+
+===== привязка GPU: CUDA_VISIBLE_DEVICES от Slurm GRES =====
+--- БЕЗ --gres (negative control) ---
+CUDA_VISIBLE_DEVICES=[]
+--- С --gres=gpu:1 (positive) ---
+CUDA_VISIBLE_DEVICES=[0]
+
+===== sbatch GPU-задача (nvidia-smi + PyTorch matmul) =====
+--- скрипт gpu-job.sbatch ---
+#!/bin/bash
+#SBATCH --job-name=gpu-matmul
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=8G
+#SBATCH --time=00:10:00
+#SBATCH --output=/home/alekseev.sasha0204/slurm-gpu-demo/slurm-%j.out
+
+set -e
+echo "Slurm GPU job"
+echo "host         : $(hostname)"
+echo "job id       : $SLURM_JOB_ID"
+echo "partition    : $SLURM_JOB_PARTITION"
+echo "gres req     : $SLURM_JOB_GRES"
+echo "CUDA_VISIBLE_DEVICES (set by Slurm GRES) : $CUDA_VISIBLE_DEVICES"
+echo "----------------------------------------------"
+
+DRV=/run/nvidia/driver
+export PATH=$DRV/usr/bin:$PATH
+export LD_LIBRARY_PATH=$DRV/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+
+echo "### nvidia-smi ###"
+nvidia-smi --query-gpu=name,memory.total,driver_version,temperature.gpu --format=csv,noheader
+
+echo "### PyTorch matmul-бенчмарк ###"
+# torch гоняем в контейнере (на хосте нет CUDA-питона): монтируем device-ноды,
+# libs драйвера и каталог со скриптом. GPU выбран Slurm-ом (CUDA_VISIBLE_DEVICES=0).
+sudo ctr -n k8s.io run --rm \
+  --device /dev/nvidia0 --device /dev/nvidiactl --device /dev/nvidia-uvm \
+  --mount type=bind,src=$DRV/usr/lib/x86_64-linux-gnu,dst=/host-nvidia-libs,options=rbind:ro \
+  --mount type=bind,src=/home/alekseev.sasha0204/slurm-gpu-demo,dst=/work,options=rbind:ro \
+  --env LD_LIBRARY_PATH=/host-nvidia-libs \
+  --env CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES \
+  --env MATRIX_SIZE=8192 --env STEPS=50 \
+  docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime \
+  slurm-gpu-bench-$SLURM_JOB_ID \
+  python /work/gpu_bench.py
+
+echo "job finished"
+
+--- вывод задачи (slurm-4.out) ---
+Slurm GPU job
+host         : epd7knd5943oeke7n9i9
+job id       : 4
+partition    : gpu
+gres req     : 
+CUDA_VISIBLE_DEVICES (set by Slurm GRES) : 0
+----------------------------------------------
+### nvidia-smi ###
+Tesla T4, 15360 MiB, 580.105.08, 29
+### PyTorch matmul-бенчмарк ###
+torch 2.5.1+cu124 cuda_available True
+gpu Tesla T4 | CUDA_VISIBLE_DEVICES= 0
+matrix=8192 steps=50 avg_step=0.252641s throughput=4.35 TFLOPS
+peak_mem=1.008 GiB
+SLURM_GPU_JOB_OK
+job finished
+
+===== scontrol show job: TresPerNode=gres:gpu:1 (снято на RUNNING) =====
+JobId=4 JobName=gpu-matmul
+   JobState=RUNNING Partition=gpu NodeList=epd7knd5943oeke7n9i9
+   TRES=cpu=4,node=1,billing=4
+   TresPerNode=gres:gpu:1
+
+===== Планирование GPU как конечного ресурса (2-я задача ждёт) =====
+ JOBID PARTITION  NAME    STATE   NODELIST(REASON)
+     8       gpu  wrap  PENDING        (Resources)
+     7       gpu  wrap  RUNNING epd7knd5943oeke7n9i9
+# при единственном GPU вторая --gres=gpu:1 задача -> PENDING (Resources)

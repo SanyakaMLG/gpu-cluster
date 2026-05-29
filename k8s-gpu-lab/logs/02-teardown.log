@@ -1,0 +1,154 @@
+===== [pre] uninstall helm releases (clean shutdown of operator/monitoring) =====
+release "gpu-operator" uninstalled
+release "monitoring" uninstalled
+===== [pre] state of NVIDIA/CUDA/k8s packages BEFORE purge =====
+(no nvidia/cuda packages — expected, driver was containerized)
+--- k8s/containerd packages ---
+ii  containerd                       2.2.1-0ubuntu1~22.04.1                  amd64        daemon to control runC
+rc  containerd.io                    1.7.28-0~ubuntu.22.04~jammy             amd64        An open and reliable container runtime
+hi  kubeadm                          1.34.8-1.1                              amd64        Command-line utility for administering a Kubernetes cluster
+hi  kubectl                          1.34.8-1.1                              amd64        Command-line utility for interacting with a Kubernetes cluster
+hi  kubelet                          1.34.8-1.1                              amd64        Node agent for Kubernetes clusters
+ii  kubernetes-cni                   1.7.1-1.1                               amd64        Binaries required to provision kubernetes container networking
+===== stop kubelet + containerd =====
+Removed /etc/systemd/system/multi-user.target.wants/containerd.service.
+Removed /etc/systemd/system/multi-user.target.wants/kubelet.service.
+===== kubeadm reset =====
+[reset] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[reset] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+[preflight] Running pre-flight checks
+[reset] Deleted contents of the etcd data directory: /var/lib/etcd
+[reset] Stopping the kubelet service
+[reset] Unmounting mounted directories in "/var/lib/kubelet"
+W0529 06:43:05.027144 1016925 cleanupnode.go:104] [reset] Failed to remove containers: failed to create new CRI runtime service: validate service connection: validate CRI v1 runtime API for endpoint "unix:///var/run/containerd/containerd.sock": rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /var/run/containerd/containerd.sock: connect: connection refused"
+[reset] Deleting contents of directories: [/etc/kubernetes/manifests /var/lib/kubelet /etc/kubernetes/pki]
+[reset] Deleting files: [/etc/kubernetes/admin.conf /etc/kubernetes/super-admin.conf /etc/kubernetes/kubelet.conf /etc/kubernetes/bootstrap-kubelet.conf /etc/kubernetes/controller-manager.conf /etc/kubernetes/scheduler.conf]
+
+The reset process does not perform cleanup of CNI plugin configuration,
+network filtering rules and kubeconfig files.
+
+For information on how to perform this cleanup manually, please see:
+    https://k8s.io/docs/reference/setup-tools/kubeadm/kubeadm-reset/
+
+########## STAGE 2 TEARDOWN part 2 (purge)  Fri May 29 06:43:19 UTC 2026 ##########
+===== unhold + purge k8s/containerd packages =====
+Canceled hold on kubelet.
+Canceled hold on kubeadm.
+Canceled hold on kubectl.
+After this operation, 396 MB disk space will be freed.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 100264 files and directories currently installed.)
+Removing containerd (2.2.1-0ubuntu1~22.04.1) ...
+Removing kubeadm (1.34.8-1.1) ...
+Removing kubectl (1.34.8-1.1) ...
+Removing kubelet (1.34.8-1.1) ...
+Removing kubernetes-cni (1.7.1-1.1) ...
+dpkg: warning: while removing kubernetes-cni, directory '/opt/cni/bin' not empty so not removed
+dpkg: warning: while removing kubernetes-cni, directory '/etc/cni/net.d' not empty so not removed
+Processing triggers for man-db (2.10.2-1) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 100180 files and directories currently installed.)
+Purging configuration files for containerd.io (1.7.28-0~ubuntu.22.04~jammy) ...
+Purging configuration files for kubelet (1.34.8-1.1) ...
+dpkg: warning: while removing kubelet, directory '/etc/kubernetes' not empty so not removed
+Purging configuration files for containerd (2.2.1-0ubuntu1~22.04.1) ...
+===== autoremove + autoclean =====
+Removing docker-ce-rootless-extras (5:28.5.0-1~ubuntu.22.04~jammy) ...
+Removing docker-compose-plugin (2.40.0-1~ubuntu.22.04~jammy) ...
+Removing slirp4netns (1.0.1-2) ...
+Removing libslirp0:amd64 (4.6.1-1build1) ...
+Removing pigz (2.6-1) ...
+Removing runc (1.3.4-0ubuntu1~22.04.1) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.13) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+===== remove leftover k8s/containerd/cni dirs =====
+removed. remaining traces:
+ls: cannot access '/etc/kubernetes': No such file or directory
+ls: cannot access '/var/lib/containerd': No such file or directory
+ls: cannot access '/etc/containerd': No such file or directory
+ls: cannot access '/opt/cni': No such file or directory
+===== flush leftover CNI network interfaces =====
+vethe03fa3a5@if2 UP             22:e6:c9:a0:d3:ae <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth985f4958@if2 UP             da:47:fd:af:a6:7e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth63cdc76f@if2 UP             76:a9:bf:7d:69:a6 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth3be39959@if2 UP             16:f2:55:07:21:38 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth2ee64f5b@if2 UP             aa:9e:cf:e2:e2:8c <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth60fb7cd7@if2 UP             4a:63:fb:48:a9:81 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethab6bcfda@if2 UP             0e:de:74:e1:1e:95 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethe6076bbc@if2 UP             d2:72:21:99:b0:77 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth21a8e1bd@if2 UP             1e:a1:22:d4:d9:5e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethc87286fb@if2 UP             ce:8b:46:34:7b:96 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth72716624@if2 UP             8e:3a:7f:d7:8f:21 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth5cfc1d3d@if2 UP             26:c4:36:28:e3:f6 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+===== confirm packages gone =====
+(all k8s/containerd packages purged)
+(binaries gone from PATH)
+########## STAGE 2 OS PREP (swap/kernel/sysctl)  Fri May 29 06:43:48 UTC 2026 ##########
+===== disable swap =====
+swap now:
+fstab swap lines:
+(none)
+===== kernel modules: overlay + br_netfilter =====
+overlay
+br_netfilter
+loaded:
+br_netfilter           32768  0
+bridge                311296  1 br_netfilter
+overlay               151552  41
+===== sysctl k8s params =====
+net.bridge.bridge-nf-call-iptables = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward = 1
+* Applying /etc/sysctl.d/k8s.conf ...
+net.bridge.bridge-nf-call-iptables = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward = 1
+* Applying /etc/sysctl.conf ...
+===== NVIDIA modules still loaded (will clear on reboot) =====
+nvidia_modeset       1802240  0
+nvidia_uvm           1789952  4
+nvidia              14254080  11 nvidia_uvm,nvidia_modeset
+drm                   622592  1 nvidia

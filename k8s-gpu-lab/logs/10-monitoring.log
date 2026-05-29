@@ -1,0 +1,48 @@
+===== add prometheus-community repo =====
+"prometheus-community" has been added to your repositories
+...Successfully got an update from the "prometheus-community" chart repository
+Update Complete. ⎈Happy Helming!⎈
+===== create monitoring namespace =====
+namespace/monitoring created
+===== install kube-prometheus-stack =====
+
+  export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=monitoring" -oname)
+  kubectl --namespace monitoring port-forward $POD_NAME 3000
+
+Get your grafana admin user password by running:
+
+  kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+===== initial pods =====
+NAME                                                   READY   STATUS              RESTARTS   AGE
+monitoring-grafana-69c59b5787-f6bjx                    0/3     ContainerCreating   0          5s
+monitoring-kube-prometheus-operator-68549fbb87-kh69t   0/1     ContainerCreating   0          5s
+monitoring-kube-state-metrics-7f7f8474d9-h4zgs         0/1     ContainerCreating   0          5s
+monitoring-prometheus-node-exporter-gqpsj              1/1     Running             0          5s
+########## STAGE 10 INSTALL SUBMITTED ##########
+===== wire DCGM exporter to Prometheus =====
+--- dcgm-exporter service name in gpu-operator ---
+nvidia-dcgm-exporter   ClusterIP   10.96.247.237   <none>        9400/TCP   10m
+--- label the dcgm service monitor=dcgm ---
+service/nvidia-dcgm-exporter labeled
+--- check the service port name (ServiceMonitor references port 'gpu-metrics') ---
+[
+  {
+    "name": "gpu-metrics",
+    "port": 9400,
+    "protocol": "TCP",
+    "targetPort": 9400
+  }
+]
+--- apply ServiceMonitor ---
+servicemonitor.monitoring.coreos.com/nvidia-dcgm-exporter created
+NAME                   AGE
+nvidia-dcgm-exporter   0s
+===== Grafana admin password =====
+grafana_admin_user: admin
+grafana_admin_password: <REDACTED — пароль из Secret monitoring-grafana, не публикуется>
+===== verify Prometheus scrapes DCGM (query from prometheus pod) =====
+--- target health for dcgm ---
+--- query DCGM_FI_DEV_GPU_UTIL ---

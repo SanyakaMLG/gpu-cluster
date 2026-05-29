@@ -1,0 +1,62 @@
+=== sampling DCGM for [timeslicing] start 07:18:33 ===
+t+0s util=0% pow=14.176W fb=0MiB temp=30C memcpy=0% torch_running=4 torch_done=1
+t+6s util=0% pow=14.176W fb=0MiB temp=30C memcpy=0% torch_running=4 torch_done=1
+t+11s util=0% pow=14.176W fb=0MiB temp=30C memcpy=0% torch_running=4 torch_done=1
+t+16s util=0% pow=14.176W fb=0MiB temp=30C memcpy=0% torch_running=4 torch_done=1
+t+21s util=100% pow=72.631W fb=4634MiB temp=45C memcpy=58% torch_running=4 torch_done=1
+t+26s util=100% pow=72.631W fb=4634MiB temp=45C memcpy=58% torch_running=4 torch_done=1
+t+31s util=100% pow=72.631W fb=4634MiB temp=45C memcpy=58% torch_running=4 torch_done=1
+t+37s util=100% pow=72.631W fb=4634MiB temp=45C memcpy=58% torch_running=4 torch_done=1
+t+42s util=100% pow=72.631W fb=4634MiB temp=45C memcpy=58% torch_running=4 torch_done=1
+t+47s util=100% pow=72.631W fb=4634MiB temp=45C memcpy=58% torch_running=4 torch_done=1
+t+52s util=100% pow=70.065W fb=4634MiB temp=51C memcpy=50% torch_running=4 torch_done=1
+t+57s util=100% pow=70.065W fb=4634MiB temp=51C memcpy=50% torch_running=4 torch_done=1
+t+62s util=100% pow=70.065W fb=4634MiB temp=51C memcpy=50% torch_running=4 torch_done=1
+t+68s util=100% pow=70.065W fb=4634MiB temp=51C memcpy=50% torch_running=4 torch_done=1
+t+73s util=100% pow=70.065W fb=4634MiB temp=51C memcpy=50% torch_running=4 torch_done=1
+t+78s util=100% pow=70.065W fb=4634MiB temp=51C memcpy=50% torch_running=4 torch_done=1
+t+83s util=100% pow=68.292W fb=4634MiB temp=56C memcpy=47% torch_running=4 torch_done=1
+t+88s util=100% pow=68.292W fb=4634MiB temp=56C memcpy=47% torch_running=4 torch_done=1
+t+94s util=100% pow=68.292W fb=4634MiB temp=56C memcpy=47% torch_running=4 torch_done=1
+t+99s util=100% pow=68.292W fb=4634MiB temp=56C memcpy=47% torch_running=4 torch_done=1
+t+104s util=100% pow=68.292W fb=4634MiB temp=56C memcpy=47% torch_running=4 torch_done=1
+t+109s util=100% pow=69.836W fb=4634MiB temp=59C memcpy=39% torch_running=4 torch_done=1
+t+114s util=100% pow=69.836W fb=4634MiB temp=59C memcpy=39% torch_running=4 torch_done=1
+t+119s util=100% pow=69.836W fb=4634MiB temp=59C memcpy=39% torch_running=4 torch_done=1
+t+125s util=100% pow=69.836W fb=4634MiB temp=59C memcpy=39% torch_running=4 torch_done=1
+t+130s util=100% pow=69.836W fb=4634MiB temp=59C memcpy=39% torch_running=4 torch_done=1
+t+135s util=100% pow=69.836W fb=4634MiB temp=59C memcpy=39% torch_running=4 torch_done=1
+t+140s util=100% pow=70.438W fb=4634MiB temp=62C memcpy=44% torch_running=4 torch_done=1
+t+145s util=100% pow=70.438W fb=4634MiB temp=62C memcpy=44% torch_running=4 torch_done=1
+t+150s util=100% pow=70.438W fb=4634MiB temp=62C memcpy=44% torch_running=4 torch_done=1
+t+156s util=100% pow=70.438W fb=4634MiB temp=62C memcpy=44% torch_running=4 torch_done=1
+t+161s util=100% pow=70.438W fb=4634MiB temp=62C memcpy=44% torch_running=4 torch_done=1
+t+166s util=100% pow=70.438W fb=4634MiB temp=62C memcpy=44% torch_running=4 torch_done=1
+t+171s util=100% pow=70.022W fb=4634MiB temp=63C memcpy=43% torch_running=4 torch_done=1
+t+176s util=100% pow=70.022W fb=4634MiB temp=63C memcpy=43% torch_running=4 torch_done=1
+t+181s util=100% pow=70.022W fb=4634MiB temp=63C memcpy=43% torch_running=4 torch_done=1
+t+187s util=100% pow=70.022W fb=4634MiB temp=63C memcpy=43% torch_running=4 torch_done=1
+t+192s util=100% pow=70.022W fb=4634MiB temp=63C memcpy=43% torch_running=4 torch_done=1
+t+197s util=100% pow=70.022W fb=4634MiB temp=63C memcpy=43% torch_running=4 torch_done=1
+t+202s util=100% pow=68.998W fb=4634MiB temp=64C memcpy=45% torch_running=4 torch_done=1
+t+207s util=100% pow=68.998W fb=4634MiB temp=64C memcpy=45% torch_running=4 torch_done=1
+t+212s util=100% pow=68.998W fb=4634MiB temp=64C memcpy=45% torch_running=4 torch_done=1
+t+218s util=100% pow=68.998W fb=4634MiB temp=64C memcpy=45% torch_running=4 torch_done=1
+t+223s util=100% pow=68.998W fb=4634MiB temp=64C memcpy=45% torch_running=4 torch_done=1
+t+228s util=100% pow=68.998W fb=4634MiB temp=64C memcpy=45% torch_running=4 torch_done=1
+t+233s util=100% pow=65.315W fb=4634MiB temp=66C memcpy=40% torch_running=4 torch_done=1
+t+238s util=100% pow=65.315W fb=4634MiB temp=66C memcpy=40% torch_running=4 torch_done=1
+t+244s util=100% pow=65.315W fb=4634MiB temp=66C memcpy=40% torch_running=4 torch_done=1
+t+249s util=100% pow=65.315W fb=4634MiB temp=66C memcpy=40% torch_running=4 torch_done=1
+t+254s util=100% pow=65.315W fb=4634MiB temp=66C memcpy=40% torch_running=4 torch_done=1
+t+259s util=100% pow=69.038W fb=4634MiB temp=66C memcpy=37% torch_running=4 torch_done=1
+t+264s util=100% pow=69.038W fb=4634MiB temp=66C memcpy=37% torch_running=4 torch_done=1
+t+269s util=100% pow=69.038W fb=4634MiB temp=66C memcpy=37% torch_running=0 torch_done=5
+no torch pods running, stopping sampler
+=== run window 269s ===
+=== ACTIVE-WINDOW aggregates (~253s of load) ===
+  GPU_UTIL %     peak=   100.00  avg=   100.00
+  FB_USED MiB    peak=  4634.00  avg=  4634.00
+  POWER W        peak=    72.63  avg=    69.43
+  GPU_TEMP C     peak=    66.00  avg=    58.71
+  MEM_COPY %     peak=    58.00  avg=    45.24

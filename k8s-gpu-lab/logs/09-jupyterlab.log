@@ -1,0 +1,42 @@
+===== deploy jupyterlab =====
+deployment.apps/jupyterlab created
+service/jupyterlab created
+===== wait for pod Ready (pulls image + pip install jupyterlab) =====
+pod/jupyterlab-57d69584f-jn6kl condition met
+NAME                         READY   STATUS    RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+jupyterlab-57d69584f-jn6kl   1/1     Running   0          3m35s   10.244.0.16   epd7knd5943oeke7n9i9   <none>           <none>
+########## JUPYTERLAB READY ##########
+===== run torch GPU check inside jupyterlab pod (== JupyterLab terminal) =====
+pod: jupyterlab-57d69584f-jn6kl
+torch_version        : 2.5.1+cu124
+cuda_available       : True
+device_name          : Tesla T4
+cuda_runtime_version : 12.4
+device_count         : 1
+===== nvidia-smi from inside the pod (deliverable: nvidia-smi from pod) =====
+Fri May 29 06:58:47 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       On  |   00000000:8B:00.0 Off |                    0 |
+| N/A   30C    P8             14W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+===== delete jupyterlab to free GPU =====
+deployment.apps "jupyterlab" deleted from gpu-lab namespace
+service "jupyterlab" deleted from gpu-lab namespace
+remaining in gpu-lab:
+NAME                             READY   STATUS        RESTARTS   AGE
+pod/jupyterlab-57d69584f-jn6kl   1/1     Terminating   0          3m56s
